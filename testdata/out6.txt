@@ -1,0 +1,98 @@
+PCRE version 3.9 02-Jan-2002
+
+/\x{100}/8DM
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{1000}/8DM
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{10000}/8DM
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{100000}/8DM
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{1000000}/8DM
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{4000000}/8DM
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{7fffFFFF}/8DM
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/[\x{ff}]/8DM
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/[\x{100}]/8DM
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{ffffffff}/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{100000000}/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/^\x{100}a\x{1234}/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x80/8D
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\xff/8D
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{0041}\x{2262}\x{0391}\x{002e}/D8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{D55c}\x{ad6d}\x{C5B4}/D8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{65e5}\x{672c}\x{8a9e}/D8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{80}/D8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{084}/D8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{104}/D8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{861}/D8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/\x{212ab}/D8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/.{3,5}X/D8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+
+/.{3,5}?/D8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 2147344384
+
+/-- These tests are here rather than in testinput5 because Perl 5.6 has --/
+/-- some problems with UTF-8 support, in the area of \x{..} where the   --/
+No match
+/-- value is < 255. It grumbles about invalid UTF-8 strings.            --/
+No match
+
+/^[a\x{c0}]b/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/^([a\x{c0}]*?)aa/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/^([a\x{c0}]*?)aa/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/^([a\x{c0}]*)aa/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/^([a\x{c0}]*)a\x{c0}/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/ End of testinput6 /
+

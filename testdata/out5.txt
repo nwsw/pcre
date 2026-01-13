@@ -1,0 +1,91 @@
+PCRE version 3.9 02-Jan-2002
+
+/-- Because of problems with Perl 5.6 in handling UTF-8 vs non UTF-8 --/
+/-- strings automatically, do not use the \x{} construct except with --/
+No match
+/-- patterns that have the /8 option set, and don't use them without! --/
+No match
+
+/a.b/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/a(.{3})b/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/a(.*?)(.)/
+    a\xc0\x88b
+ 0: a\xc0
+ 1:
+ 2: \xc0
+
+/a(.*?)(.)/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/a(.*)(.)/
+    a\xc0\x88b
+ 0: a\xc0\x88b
+ 1: \xc0\x88
+ 2: b
+
+/a(.*)(.)/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/a(.)(.)/
+    a\xc0\x92bcd
+ 0: a\xc0\x92
+ 1: \xc0
+ 2: \x92
+
+/a(.)(.)/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/a(.?)(.)/
+    a\xc0\x92bcd
+ 0: a\xc0\x92
+ 1: \xc0
+ 2: \x92
+
+/a(.?)(.)/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/a(.??)(.)/
+    a\xc0\x92bcd
+ 0: a\xc0
+ 1:
+ 2: \xc0
+
+/a(.??)(.)/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/a(.{3})b/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/a(.{3,})b/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/a(.{3,}?)b/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/a(.{3,5})b/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/a(.{3,5}?)b/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/^[a\x{c0}]/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/(?<=aXb)cd/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/(?<=a\x{100}b)cd/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/(?<=a\x{100000}b)cd/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/(?:\x{100}){3}b/8
+Failed: this version of PCRE is not compiled with PCRE_UTF8 support at offset 0
+
+/ End of testinput5 /
+
